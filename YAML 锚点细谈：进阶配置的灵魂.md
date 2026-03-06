@@ -1,36 +1,4 @@
-# 附录
-
-## 常见问题与排查
-
-**Q：启动报错 `yaml: line N: did not find expected...`**
-
-这是 YAML 格式错误。最常见原因：混用了 Tab 和空格；冒号后面没有加空格；字符串里有特殊字符没有用引号包裹。建议用 VS Code 安装 YAML 插件，它会实时标红错误。
-
-**Q：`mode: global` 能翻墙但 `mode: rule` 不行？**
-
-说明规则写错了。最大可能：国外域名被某条规则匹配到 DIRECT，或者国内 IP 被匹配到代理。调试步骤：在 Web 面板的 Logs 里查看哪条规则命中了问题流量，再针对性调整。
-
-**Q：节点延迟正常但某些网站打不开？**
-
-如果是 `fake-ip` 模式下的特定应用（游戏、某些 APP），可能该应用不兼容 fake-ip，尝试把它的域名加入 `fake-ip-filter`。如果是所有网站都慢，检查 DNS 配置，确认 `proxy-server-nameserver` 正常工作。
-
-**Q：开启 TUN 后 DNS 查询很慢？**
-
-确认 `dns-hijack: ["any:53"]` 已设置，且 `sniffer` 已开启。如果 `strict-route: true` 导致某些流量异常，尝试关闭严格路由。
-
-**Q：`dialer-proxy` 配置后节点测速失败？**
-
-落地节点的服务端协议不能是纯 UDP 类型（如 `hysteria2`、`tuic`），因为 dialer-proxy 链的 TCP 连接无法承载这些协议的 UDP 数据。落地节点请选用 `ss`（AEAD）或 `vmess` / `trojan`。
-
-**Q：规则集更新失败 / 下载很慢？**
-
-将 `proxy-providers` 和 `rule-providers` 的更新请求通过代理拉取：在相应 provider 中加入 `proxy: "🎯 节点选择"` 字段，让更新请求走代理出去。
-
-> **一句话总结：** 不要复制你看不懂的配置。从小白的最小示例出发，每解决一个"这里不对劲"就多理解一个概念，配置文件是你对自己网络需求的精确表达，没有"最好的配置"，只有最适合你的配置。
-
----
-
-## YAML 锚点：进阶配置的灵魂
+# YAML 锚点细谈：进阶配置的灵魂
 
 当你有大量结构相同的配置项（比如几十个代理组都要写相同的 `url`、`interval`、`timeout`），就可以用 YAML 锚点来消除重复：
 
@@ -645,5 +613,6 @@ dns:
 | 客户端（Windows） | Sparkle | [github.com/xishang0128/sparkle](https://github.com/xishang0128/sparkle) |
 
 ### 其他资源详见
- [https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEDOC/CREDITS.md](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEDOC/CREDITS.md)
+
+[https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEDOC/CREDITS.md](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEDOC/CREDITS.md)
 ---
